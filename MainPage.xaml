@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="todolist.MainPage"
+             xmlns:viewmodels="clr-namespace:todolist.ViewModels"
+             xmlns:models="clr-namespace:todolist.Models"
+             x:Name="ThisPage"
+             Title="TodoList📎">
+
+    <Grid RowDefinitions="Auto, *" 
+          Padding="20"
+          RowSpacing="15">
+
+        <Grid Grid.Row="0" 
+              ColumnDefinitions="*, Auto"
+              ColumnSpacing="10">
+
+            <Entry Grid.Column="0"
+                   Text="{Binding NewTaskTitle, Mode=TwoWay}"
+                   Placeholder="Поле ввода"
+                   FontSize="14"
+                   Completed="OnEntryCompleted"/>
+
+            <Button Grid.Column="1"
+                    Text="Создать🖇️"
+                    CommandParameter="{Binding NewTaskTitle}"
+                    Command="{Binding AddTaskCommand}"
+                    BackgroundColor="Coral"
+                    TextColor="White"
+                    Padding="20,10"/>
+        </Grid>
+
+        <!-- Grid для списка задач и кнопки "Очистить всё" -->
+        <Grid Grid.Row="1" RowDefinitions="*, Auto">
+
+            <!-- Список задач -->
+            <CollectionView Grid.Row="0"
+                            ItemsSource="{Binding Items}"
+                            EmptyView="Задачи отсутствуют">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:TaskItem">
+                        <Grid Padding="10, 8" 
+                              ColumnDefinitions="Auto, *, Auto"
+                              BackgroundColor="#F5F5F5"
+                              Margin="0,2">
+
+                            <Button Grid.Column="0"
+                                    Text="{Binding CompletionSymbol}"
+                                    Command="{Binding BindingContext.ToggleTaskCommand, Source={x:Reference ThisPage}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{Binding CompletionColor}"
+                                    FontSize="16"
+                                    WidthRequest="49"
+                                    HeightRequest="40"/>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Title}"
+                                   FontSize="16"
+                                   VerticalOptions="Center"
+                                   Margin="10,0"
+                                   TextColor="{Binding TextColor}"
+                                   TextDecorations="{Binding TextDecoration}"/>
+
+                            <Button Grid.Column="2"
+                                    Text="🗑️"
+                                    Command="{Binding BindingContext.DeleteTaskCommand, Source={x:Reference ThisPage}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="Transparent"
+                                    TextColor="Gray"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    WidthRequest="55"
+                                    HeightRequest="40"/>
+
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Grid.Row="1"
+                    Text="🗑️ Очистить всё"
+                    Command="{Binding ClearAllCommand}"
+                    BackgroundColor="DarkGray"
+                    TextColor="White"
+                    Margin="0,10,0,0"
+                    Padding="10,5"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
